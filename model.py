@@ -271,8 +271,29 @@ def propagate_and_train(X_train, y_train, kmeans, rep_idx, X_test, y_test, perce
         "test_accuracy": float(model.score(X_test, y_test))
     }
 
-# Step 14 - synthetic_image (not yet solved)
-# TODO: implement
+# Step 14 - synthetic_image
+import numpy as np
+
+def synthetic_image(size=48):
+    # TODO: (size, size, 3) float image: red->yellow left half, blue->cyan right half, white top-left square.
+
+    image = np.zeros((size, size, 3), dtype=np.float64)
+
+    mid = size // 2
+
+    # Left half: Red to Yellow
+    image[:, :mid, 0] = 1.0
+    image[:, :mid, 1] = np.linspace(0, 1, mid)
+
+    # Right half: Blue to Cyan
+    image[:, mid:, 2] = 1.0
+    image[:, mid:, 1] = np.linspace(0, 1, size - mid)
+
+    # Top-left white square
+    square_size = size // 4
+    image[:square_size, :square_size] = 1.0
+
+    return image
 
 # Step 15 - segment_colors (not yet solved)
 # TODO: implement
