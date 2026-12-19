@@ -137,8 +137,19 @@ def dbscan_summary(dbscan):
         "n_core": int(len(dbscan.core_sample_indices_))
     }
 
-# Step 6 - dbscan_predict (not yet solved)
-# TODO: implement
+# Step 6 - dbscan_predict
+from sklearn.neighbors import KNeighborsClassifier
+
+def dbscan_predict(dbscan, X_new, n_neighbors=50):
+    # TODO: KNN on the core samples and their labels; predict labels for X_new.
+    knn = KNeighborsClassifier(n_neighbors=n_neighbors)
+
+    knn.fit(
+        dbscan.components_,
+        dbscan.labels_[dbscan.core_sample_indices_]
+    )
+
+    return knn.predict(X_new).astype(int)
 
 # Step 7 - fit_gmm (not yet solved)
 # TODO: implement
