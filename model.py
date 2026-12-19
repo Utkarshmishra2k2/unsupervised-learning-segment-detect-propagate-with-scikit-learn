@@ -204,8 +204,24 @@ def baseline_50_random(X_train, y_train, X_test, y_test, n_labeled=50, random_st
     
     return float(model.score(X_test, y_test))
 
-# Step 11 - representative_digits (not yet solved)
-# TODO: implement
+# Step 11 - representative_digits
+import numpy as np 
+from sklearn.cluster import KMeans
+def representative_digits(X_train, k=50, random_state=42):
+    # TODO: fit k-means; rep_idx[j] = index of the row nearest centroid j; return (kmeans, rep_idx).
+    kmeans = KMeans(
+        n_clusters=k,
+        random_state=random_state,
+        n_init=10
+    )
+
+    kmeans.fit(X_train)
+
+    distances = kmeans.transform(X_train)
+
+    rep_idx = np.argmin(distances, axis=0).astype(int)
+
+    return kmeans, rep_idx
 
 # Step 12 - train_on_representatives (not yet solved)
 # TODO: implement
