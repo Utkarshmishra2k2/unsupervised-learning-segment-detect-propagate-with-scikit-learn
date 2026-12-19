@@ -151,8 +151,23 @@ def dbscan_predict(dbscan, X_new, n_neighbors=50):
 
     return knn.predict(X_new).astype(int)
 
-# Step 7 - fit_gmm (not yet solved)
-# TODO: implement
+# Step 7 - fit_gmm
+from sklearn.mixture import GaussianMixture
+
+def fit_gmm(X, n_components, random_state=42):
+    # TODO: GaussianMixture(n_components, n_init=10, random_state).fit(X)
+    return GaussianMixture(
+        n_components=n_components,
+        n_init=10,
+        random_state=random_state
+    ).fit(X)
+
+def bic_curve(X, ks):
+    # TODO: {k: bic of fit_gmm(X, k)}.
+    return {
+        k: float(fit_gmm(X, k).bic(X))
+        for k in ks
+    }
 
 # Step 8 - flag_anomalies (not yet solved)
 # TODO: implement
