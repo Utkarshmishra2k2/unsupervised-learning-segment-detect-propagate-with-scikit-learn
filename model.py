@@ -313,8 +313,19 @@ def segment_colors(image, k=4, random_state=42):
 
     return segmented_image
 
-# Step 16 - save_and_reload_clusterer (not yet solved)
-# TODO: implement
+# Step 16 - save_and_reload_clusterer
+import joblib
+
+def save_and_reload_clusterer(kmeans, rep_labels, path):
+    # TODO: joblib.dump a dict with the kmeans and the representative labels; load and return it.
+    data = {
+        "kmeans": kmeans,
+        "rep_labels": rep_labels
+    }
+
+    joblib.dump(data, path)
+
+    return joblib.load(path)
 
 # Step 17 - predict_digit_labels (not yet solved)
 # TODO: implement
