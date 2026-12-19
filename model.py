@@ -295,8 +295,23 @@ def synthetic_image(size=48):
 
     return image
 
-# Step 15 - segment_colors (not yet solved)
-# TODO: implement
+# Step 15 - segment_colors
+import numpy as np
+
+def segment_colors(image, k=4, random_state=42):
+    # TODO: k-means on the pixels; replace each pixel with its cluster center; reshape back.
+
+    h, w, c = image.shape
+
+    pixels = image.reshape(-1, 3)
+
+    kmeans = fit_kmeans(pixels, k, random_state)
+
+    segmented_pixels = kmeans.cluster_centers_[kmeans.labels_]
+
+    segmented_image = segmented_pixels.reshape(h, w, 3)
+
+    return segmented_image
 
 # Step 16 - save_and_reload_clusterer (not yet solved)
 # TODO: implement
