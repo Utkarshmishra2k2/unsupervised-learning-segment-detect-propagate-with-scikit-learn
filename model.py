@@ -234,8 +234,42 @@ def train_on_representatives(X_train, y_train, rep_idx, X_test, y_test):
     
     return float(model.score(X_test, y_test))
 
-# Step 13 - propagate_and_train (not yet solved)
-# TODO: implement
+# Step 13 - propagate_and_train
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+def propagate_and_train(X_train, y_train, kmeans, rep_idx, X_test, y_test, percentile=20):
+    # TODO: propagate each cluster's representative label to its closest percentile of points; train; report.
+
+    distances = kmeans.transform(X_train)
+    labels = kmeans.labels_
+
+    propagated_labels = y_train[rep_idx][labels]
+
+    selected = np.zeros(len(X_train), dtype=bool)
+
+    for j in range(kmeans.n_clusters):
+        cluster_mask = labels == j
+        cluster_distances = distances[cluster_mask, j]
+
+        if len(cluster_distances) == 0:
+            continue
+
+        threshold = np.percentile(cluster_distances, percentile)
+
+        selected[cluster_mask] = cluster_distances <= threshold
+
+    X_selected = X_train[selected]
+    y_selected = propagated_labels[selected]
+
+    model = LogisticRegression(max_iter=10000)
+    model.fit(X_selected, y_selected)
+
+    return {
+        "n_propagated": int(np.sum(selected)),
+        "label_accuracy": float(np.mean(y_selected == y_train[selected])),
+        "test_accuracy": float(model.score(X_test, y_test))
+    }
 
 # Step 14 - synthetic_image (not yet solved)
 # TODO: implement
