@@ -169,8 +169,12 @@ def bic_curve(X, ks):
         for k in ks
     }
 
-# Step 8 - flag_anomalies (not yet solved)
-# TODO: implement
+# Step 8 - flag_anomalies
+def flag_anomalies(gmm, X, contamination=0.04):
+    # TODO: score_samples, percentile threshold, boolean mask of low-density points.
+    densities = gmm.score_samples(X)
+    threshold = np.percentile(densities, 100 * contamination)
+    return densities < threshold
 
 # Step 9 - digits_data (not yet solved)
 # TODO: implement
